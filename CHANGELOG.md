@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/moulibheemaneti/docfold/compare/docfold-v0.6.0...docfold-v0.7.0) (2026-12-02)
+
+
+### Features
+
+* highlight code blocks with Shiki ([#16](https://github.com/moulibheemaneti/docfold/issues/16)) ([0b8f49c](https://github.com/moulibheemaneti/docfold/commit/0b8f49cdb45ef08008c47f9997f8ce6b22934943))
+
 ## [0.6.0](https://github.com/moulibheemaneti/docfold/compare/docfold-v0.5.0...docfold-v0.6.0) (2026-12-02)
 
 
