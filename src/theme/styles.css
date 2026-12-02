@@ -1752,6 +1752,17 @@ a.badge:hover {
   border-radius: 0;
 }
 
+/* Highlighted tokens carry both theme colours (see content/highlight.ts). */
+.prose pre code span {
+  color: var(--hl);
+}
+
+@media (prefers-color-scheme: dark) {
+  .prose pre code span {
+    color: var(--hl-dark);
+  }
+}
+
 /* Code blocks get a wrapper and a copy button from the browser script. */
 .code-block {
   position: relative;

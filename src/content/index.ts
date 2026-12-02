@@ -4,6 +4,7 @@
  */
 
 export * from "./front-matter";
+export * from "./highlight";
 export * from "./library";
 export * from "./parse";
 export * from "./store";

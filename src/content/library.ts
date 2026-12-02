@@ -8,6 +8,7 @@ import { countFacets } from "../search";
 import { errorMessage, warn } from "../shared/log";
 import { naturalCompare } from "../shared/natural-compare";
 import { buildTree } from "../sidebar";
+import { highlightCode } from "./highlight";
 import { DEFAULT_URLS, parseDoc } from "./parse";
 import type { Doc, Library, LoadOptions, SlugCollision, Urls } from "../types";
 
@@ -49,7 +50,9 @@ const findMarkdownFiles = async (root: string, ignore: ReadonlySet<string>): Pro
 /** One file that can't be read (deleted mid-save, no permission…) is skipped, not fatal. */
 const readDoc = async (root: string, relPath: string, urls: Urls): Promise<Doc | undefined> => {
   try {
-    return parseDoc(relPath, await Bun.file(join(root, relPath)).text(), urls);
+    const doc = parseDoc(relPath, await Bun.file(join(root, relPath)).text(), urls);
+    doc.html = await highlightCode(doc.html);
+    return doc;
   } catch (err) {
     warn(`Skipped ${relPath}: ${errorMessage(err)}`);
     return undefined;
