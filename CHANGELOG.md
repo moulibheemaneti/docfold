@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/moulibheemaneti/docfold/compare/docfold-v0.5.0...docfold-v0.6.0) (2026-12-02)
+
+
+### Features
+
+* add document authors and a copy button for code blocks ([#14](https://github.com/moulibheemaneti/docfold/issues/14)) ([761bd74](https://github.com/moulibheemaneti/docfold/commit/761bd74d381d8bd4b469f6321aa131bb02324e93))
+
 ## [0.5.0](https://github.com/moulibheemaneti/docfold/compare/docfold-v0.4.0...docfold-v0.5.0) (2026-11-24)
 
 
