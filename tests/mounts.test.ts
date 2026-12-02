@@ -242,6 +242,7 @@ describe("dartdoc index", () => {
       title: "Greeter.greet",
       description: "Returns a greeting for name.",
       tags: [],
+      authors: [],
       text: "Returns a greeting for name.",
       headings: [],
       source: { path: "reference", label: "API reference", kind: "method" },
@@ -378,7 +379,7 @@ describe("search over documents and mounted entries", () => {
         { path: "api-docs/v2", label: "Old <API>" },
       ],
     } as unknown as Site;
-    const library = { docs: markdown, tree: buildTree(markdown), tags: [], statuses: [] } as unknown as Library;
+    const library = { docs: markdown, tree: buildTree(markdown), tags: [], statuses: [], authors: [] } as unknown as Library;
     const page = (options: Partial<Site>) => searchPage({ ...site, ...options }, library, searchDocs(markdown, DEFAULT_PARAMS));
 
     expect(page({})).toContain(

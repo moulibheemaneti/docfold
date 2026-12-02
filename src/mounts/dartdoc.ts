@@ -87,6 +87,7 @@ export const readDartdoc = (data: unknown, mount: ResolvedMount, urls: Urls): In
       title: parent ? `${parent}.${name}` : name,
       description: desc || undefined,
       tags: [],
+      authors: [],
       text: desc,
       headings: [],
       source: { path: mount.path, label: mount.label, kind: dartdocKind(item.kind) },

@@ -1194,7 +1194,7 @@ mark {
   color: var(--fg);
 }
 
-/* Shared meta row: status badge, date, tags */
+/* Shared meta row: status badge, date, authors, tags */
 .meta {
   display: flex;
   flex-wrap: wrap;
@@ -1206,6 +1206,22 @@ mark {
 
 .meta time {
   margin-right: 4px;
+}
+
+.meta .authors {
+  margin-right: 4px;
+}
+
+.author {
+  color: var(--fg);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.author:hover,
+.author.is-active {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 .tag {

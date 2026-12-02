@@ -341,12 +341,13 @@ if (searchRoot) {
     void refresh();
   });
 
-  // Clicking a tag on a result toggles the matching tag filter instead of reloading.
+  // Clicking a tag or an author on a result toggles the matching filter instead of reloading.
   searchRoot.addEventListener("click", (event) => {
-    const link = (event.target as Element).closest<HTMLAnchorElement>("#results a[data-tag]");
+    const link = (event.target as Element).closest<HTMLAnchorElement>("#results a[data-tag], #results a[data-author]");
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    const checkbox = [...searchRoot.querySelectorAll<HTMLInputElement>('input[name="tag"]')].find(
-      (input) => input.value === link.dataset.tag,
+    const [name, value] = link.dataset.tag !== undefined ? ["tag", link.dataset.tag] : ["author", link.dataset.author!];
+    const checkbox = [...searchRoot.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`)].find(
+      (input) => input.value === value,
     );
     if (!checkbox) return;
     event.preventDefault();

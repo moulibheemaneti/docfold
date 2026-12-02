@@ -6,6 +6,7 @@ import {
   findSlugCollisions,
   loadLibrary,
   normalizeDate,
+  normalizeAuthors,
   normalizeTags,
   parseDoc,
   resolveRelativeUrl,
@@ -46,6 +47,14 @@ describe("normalizers", () => {
     expect(normalizeTags(undefined)).toEqual([]);
   });
 
+  test("authors keep their case, are trimmed and listed once", () => {
+    expect(normalizeAuthors("Jane Doe")).toEqual(["Jane Doe"]);
+    expect(normalizeAuthors(["Jane Doe", " Sam  Lee ", "jane doe", "", 7])).toEqual(["Jane Doe", "Sam Lee", "7"]);
+    expect(normalizeAuthors("Jane Doe, Sam Lee")).toEqual(["Jane Doe", "Sam Lee"]);
+    expect(normalizeAuthors(undefined)).toEqual([]);
+    expect(normalizeAuthors({ name: "Jane" })).toEqual([]);
+  });
+
   test("dates become YYYY-MM-DD", () => {
     expect(normalizeDate("2026-11-11")).toBe("2026-11-11");
     expect(normalizeDate("2026-11-11T09:30:00Z")).toBe("2026-11-11");
@@ -81,7 +90,7 @@ describe("parseDoc", () => {
   test("reads metadata and renders the body", () => {
     const doc = parseDoc(
       "ios/0001-disable-spm.md",
-      "---\ntitle: Disable SPM\nstatus: Accepted\ndate: 2026-11-11\ntags: [ios, build]\n---\n## Why\nBecause.\n",
+      "---\ntitle: Disable SPM\nstatus: Accepted\ndate: 2026-11-11\ntags: [ios, build]\nauthors: [Jane Doe, Sam Lee]\n---\n## Why\nBecause.\n",
     );
     expect(doc).toMatchObject({
       slug: "ios/0001-disable-spm",
@@ -92,6 +101,7 @@ describe("parseDoc", () => {
       status: "accepted",
       date: "2026-11-11",
       tags: ["ios", "build"],
+      authors: ["Jane Doe", "Sam Lee"],
       headings: ["Why"],
       text: "Why Because.",
     });

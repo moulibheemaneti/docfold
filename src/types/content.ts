@@ -24,6 +24,8 @@ export interface Doc {
   date?: string;
   /** Lower-cased, de-duplicated. */
   tags: string[];
+  /** Names as written in front matter (`author` or `authors`), de-duplicated. */
+  authors: string[];
   /** Plain text of the rendered body, for search and snippets. */
   text: string;
   /** Plain text of every heading in the body, for search. */
@@ -77,6 +79,7 @@ export interface Facet {
 export interface Facets {
   tags: Facet[];
   statuses: Facet[];
+  authors: Facet[];
 }
 
 export interface Library extends Facets {

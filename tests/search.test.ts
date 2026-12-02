@@ -14,9 +14,9 @@ import type { Doc, SearchParams } from "../src/types";
 const doc = (relPath: string, meta: string, body = ""): Doc => parseDoc(relPath, `---\n${meta}\n---\n${body}`);
 
 const docs = [
-  doc("0001-disable-spm.md", "title: Disable Swift Package Manager\nstatus: accepted\ndate: 2026-11-11\ntags: [ios, build]", "We use CocoaPods for iOS builds."),
-  doc("0002-state.md", "title: State management with Riverpod\nstatus: proposed\ndate: 2026-10-01\ntags: [flutter, architecture]", "Riverpod providers replace the build context lookups."),
-  doc("android/0003-gradle.md", "title: Gradle version catalogs\nstatus: accepted\ndate: 2026-12-01\ntags: [android, build]", "Centralise dependency versions."),
+  doc("0001-disable-spm.md", "title: Disable Swift Package Manager\nstatus: accepted\ndate: 2026-11-11\ntags: [ios, build]\nauthor: Jane Doe", "We use CocoaPods for iOS builds."),
+  doc("0002-state.md", "title: State management with Riverpod\nstatus: proposed\ndate: 2026-10-01\ntags: [flutter, architecture]\nauthors: [Jane Doe, Sam Lee]", "Riverpod providers replace the build context lookups."),
+  doc("android/0003-gradle.md", "title: Gradle version catalogs\nstatus: accepted\ndate: 2026-12-01\ntags: [android, build]\nauthors: [Sam Lee]", "Centralise dependency versions."),
   doc("android/legacy/0004-old.md", "title: Old notes\nstatus: deprecated\ntags: [android]", "Nothing about builds here, just notes."),
 ];
 
@@ -25,11 +25,13 @@ const search = (params: Partial<SearchParams>) =>
 
 describe("parseSearchParams / toQueryString", () => {
   test("reads repeated and comma-separated values", () => {
-    const params = parseSearchParams(new URLSearchParams("q=+spm+&tag=iOS&tag=build,%23flutter&status=Accepted&folder=/android/&match=any&sort=newest"));
+    const params = parseSearchParams(new URLSearchParams("q=+spm+&tag=iOS&tag=build,%23flutter&status=Accepted&author=+Jane++Doe+&author=jane+doe&author=Lee,+Sam&folder=/android/&match=any&sort=newest"));
     expect(params).toEqual({
       q: "spm",
       tags: ["ios", "build", "flutter"],
       statuses: ["accepted"],
+      // Names keep their case and their commas; the same name in another case is dropped.
+      authors: ["Jane Doe", "Lee, Sam"],
       folder: "android",
       match: "any",
       sort: "newest",
@@ -50,8 +52,8 @@ describe("parseSearchParams / toQueryString", () => {
   });
 
   test("round-trips and omits defaults", () => {
-    const params: SearchParams = { ...DEFAULT_PARAMS, q: "a b", tags: ["ios", "build"] };
-    expect(toQueryString(params)).toBe("q=a+b&tag=ios&tag=build");
+    const params: SearchParams = { ...DEFAULT_PARAMS, q: "a b", tags: ["ios", "build"], authors: ["Jane Doe"] };
+    expect(toQueryString(params)).toBe("q=a+b&tag=ios&tag=build&author=Jane+Doe");
     expect(parseSearchParams(new URLSearchParams(toQueryString(params)))).toEqual(params);
     expect(toQueryString(DEFAULT_PARAMS)).toBe("");
   });
@@ -81,6 +83,13 @@ describe("tag, status and folder filters", () => {
     expect(search({ statuses: ["accepted"], sort: "title" })).toEqual(["0001-disable-spm", "android/0003-gradle"]);
   });
 
+  test("author filter accepts any selected author, in any case", () => {
+    expect(search({ authors: ["Jane Doe"], sort: "title" })).toEqual(["0001-disable-spm", "0002-state"]);
+    expect(search({ authors: ["sam lee"], sort: "title" })).toEqual(["android/0003-gradle", "0002-state"]);
+    expect(search({ authors: ["Jane Doe", "Sam Lee"] })).toHaveLength(3);
+    expect(search({ authors: ["Nobody"] })).toEqual([]);
+  });
+
   test("folder filter includes sub-folders but not look-alike names", () => {
     expect(search({ folder: "android", sort: "title" })).toEqual(["android/0003-gradle", "android/legacy/0004-old"]);
     expect(search({ folder: "android/legacy" })).toEqual(["android/legacy/0004-old"]);
@@ -98,7 +107,8 @@ describe("text search", () => {
     expect(search({ q: "riverpod gradle" })).toEqual([]);
   });
 
-  test("matches tags, status and path, not just the body", () => {
+  test("matches tags, status, authors and path, not just the body", () => {
+    expect(search({ q: "jane", sort: "title" })).toEqual(["0001-disable-spm", "0002-state"]);
     expect(search({ q: "architecture" })).toEqual(["0002-state"]);
     expect(search({ q: "deprecated" })).toEqual(["android/legacy/0004-old"]);
     expect(search({ q: "legacy" })).toEqual(["android/legacy/0004-old"]);

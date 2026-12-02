@@ -34,6 +34,24 @@ export const normalizeTags = (value: unknown): string[] => {
   return [...new Set(tags)];
 };
 
+/**
+ * `author: Jane Doe`, `authors: [Jane Doe, Sam Lee]` or `author: Jane Doe, Sam Lee`. Names keep
+ * their case; a repeated name (in any case) is listed once.
+ */
+export const normalizeAuthors = (value: unknown): string[] => {
+  const list = Array.isArray(value) ? value : typeof value === "string" ? value.split(",") : [];
+  const seen = new Set<string>();
+  return list
+    .filter((author) => typeof author === "string" || typeof author === "number")
+    .map((author) => String(author).trim().replace(/\s+/g, " "))
+    .filter((author) => {
+      const key = author.toLowerCase();
+      if (!author || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+};
+
 export const normalizeDate = (value: unknown): string | undefined => {
   if (value instanceof Date) return Number.isNaN(value.getTime()) ? undefined : value.toISOString().slice(0, 10);
   if (typeof value !== "string" && typeof value !== "number") return undefined;

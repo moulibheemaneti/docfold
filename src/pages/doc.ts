@@ -6,7 +6,7 @@ import { html, raw, type SafeHtml } from "../shared/html";
 import type { Doc, Library, Site, Urls } from "../types";
 import { layout } from "./layout";
 import { outline } from "./outline";
-import { dateLabel, searchUrl, statusBadge } from "./parts";
+import { authorList, dateLabel, searchUrl, statusBadge } from "./parts";
 
 const breadcrumbs = (doc: Doc, urls: Urls): SafeHtml => {
   const parts = doc.folder ? doc.folder.split("/") : [];
@@ -29,6 +29,7 @@ export const docPage = (site: Site, library: Library, doc: Doc): string => {
       <div class="meta">
         ${statusBadge(doc.status, doc.status ? searchUrl(urls, { statuses: [doc.status] }) : undefined)}
         ${dateLabel(doc.date)}
+        ${authorList(doc.authors, (author) => searchUrl(urls, { authors: [author] }))}
         ${doc.tags.map((tag) => html`<a class="tag" href="${searchUrl(urls, { tags: [tag] })}">${tag}</a>`)}
       </div>
     </header>

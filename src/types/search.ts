@@ -12,6 +12,8 @@ export interface SearchParams {
   q: string;
   tags: string[];
   statuses: string[];
+  /** Documents by any of these authors. Compared without regard to case. */
+  authors: string[];
   /** Only documents inside this folder (and its sub-folders). */
   folder: string;
   match: TagMatch;

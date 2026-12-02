@@ -32,7 +32,7 @@ const SITES: Record<string, { config: UserConfig; files: Record<string, string> 
     },
     files: {
       "content/guide/intro.md":
-        "---\ntitle: Intro\ntags: [setup]\nstatus: accepted\n---\nSee [next](next.md) and ![diagram](img/a.png).\n",
+        "---\ntitle: Intro\ntags: [setup]\nstatus: accepted\nauthors: [Jane Doe, Sam Lee]\n---\nSee [next](next.md) and ![diagram](img/a.png).\n",
       "content/guide/next.md": "# Next steps\n\nBody text.\n",
       "content/guide/img/a.png": "PNG",
       "content/unlinked.txt": "not linked from any markdown",

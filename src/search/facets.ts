@@ -1,5 +1,5 @@
 /**
- * Tag and status counts for the filter chips.
+ * Tag, status and author counts for the filter chips.
  */
 
 import { naturalCompare } from "../shared/natural-compare";
@@ -17,5 +17,6 @@ export const countFacets = (docs: readonly IndexedDoc[]): Facets => {
   return {
     tags: countFacet(docs, (doc) => doc.tags),
     statuses: countFacet(docs, (doc) => (doc.status ? [doc.status] : [])),
+    authors: countFacet(docs, (doc) => doc.authors),
   };
 };
