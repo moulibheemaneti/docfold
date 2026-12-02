@@ -1,25 +1,27 @@
 /**
- * The documents list: search box, tag/status filters and results.
+ * The documents list: search box, tag/status/author filters and results.
  *
  * Browser-safe: the client bundle reuses `searchPanel` and `resultsFragment` to re-render results.
  */
 
-import { toggle } from "../search";
+import { sameName, toggle } from "../search";
 import { html, raw, type SafeHtml } from "../shared/html";
 import { ICONS } from "../shared/icons";
 import { layout } from "./layout";
-import { dateLabel, highlight, plural, searchUrl, sourceBadge, statusBadge } from "./parts";
+import { authorList, dateLabel, highlight, plural, searchUrl, sourceBadge, statusBadge } from "./parts";
 import type { Facet, Facets, Library, SearchParams, SearchResult, Site, Urls } from "../types";
 
-const facetChips = (name: "tag" | "status", facets: readonly Facet[], selected: readonly string[]): SafeHtml => {
+const facetChips = (name: "tag" | "status" | "author", facets: readonly Facet[], selected: readonly string[]): SafeHtml => {
+  // Tags and statuses are lower-cased already; author names match in any case.
+  const isSelected = (value: string) => selected.some((other) => sameName(other, value));
   // Keep selected values visible even if no document uses them any more.
   const all = [
     ...facets,
-    ...selected.filter((value) => !facets.some((f) => f.name === value)).map((value) => ({ name: value, count: 0 })),
+    ...selected.filter((value) => !facets.some((f) => sameName(f.name, value))).map((value) => ({ name: value, count: 0 })),
   ];
   return html`<div class="chips">${all.map(
     (facet) => html`<label class="chip"${name === "status" ? html` data-status="${facet.name}"` : ""}>
-      <input type="checkbox" name="${name}" value="${facet.name}"${selected.includes(facet.name) ? raw(" checked") : ""}>
+      <input type="checkbox" name="${name}" value="${facet.name}"${isSelected(facet.name) ? raw(" checked") : ""}>
       <span>${name === "tag" ? `#${facet.name}` : facet.name}</span><span class="chip-count">${facet.count}</span>
     </label>`,
   )}</div>`;
@@ -82,6 +84,15 @@ const filterForm = (facets: Facets, params: SearchParams, urls: Urls): SafeHtml 
         : ""
     }
 
+    ${
+      facets.authors.length || params.authors.length
+        ? html`<fieldset class="facet">
+            <legend>Authors</legend>
+            ${facetChips("author", facets.authors, params.authors)}
+          </fieldset>`
+        : ""
+    }
+
     <div class="filter-actions">
       <button type="submit" class="button no-js-only">Apply filters</button>
       <a class="button-link" href="${urls.search()}">Clear all</a>
@@ -101,6 +112,14 @@ const resultCard = (hit: SearchResult["hits"][number], result: SearchResult, url
     ${hit.snippet ? html`<p class="result-snippet">${highlight(hit.snippet, terms)}</p>` : ""}
     <div class="meta">
       ${dateLabel(doc.date)}
+      ${authorList(
+        doc.authors,
+        (author) => {
+          const others = params.authors.filter((name) => !sameName(name, author));
+          return searchUrl(urls, { ...params, authors: others.length < params.authors.length ? others : [...params.authors, author] });
+        },
+        (author) => params.authors.some((name) => sameName(name, author)),
+      )}
       ${doc.tags.map(
         (tag) =>
           html`<a class="tag${params.tags.includes(tag) ? " is-active" : ""}" data-tag="${tag}" href="${searchUrl(urls, { ...params, tags: toggle(params.tags, tag) })}">${tag}</a>`,
@@ -112,7 +131,7 @@ const resultCard = (hit: SearchResult["hits"][number], result: SearchResult, url
 /** The results list; live search swaps just this part while the reader types. */
 export const resultsFragment = (result: SearchResult, urls: Urls): SafeHtml => {
   const { hits, total, params } = result;
-  const filtered = !!(params.q || params.tags.length || params.statuses.length || params.folder);
+  const filtered = !!(params.q || params.tags.length || params.statuses.length || params.authors.length || params.folder);
 
   const summary = filtered
     ? html`<strong>${plural(hits.length, "result")}</strong> of ${plural(total, "document")}`
@@ -139,7 +158,7 @@ export const searchPage = (site: Site, library: Library, result: SearchResult): 
   const content = html`<div class="page">
     <header class="page-header">
       <h1>Documents</h1>
-      <p>Everything in <code>${site.sourceLabel}</code>. Search the text or narrow it down by tag and status.</p>
+      <p>Everything in <code>${site.sourceLabel}</code>. Search the text or narrow it down by tag, status and author.</p>
     </header>
     <div id="search-root">${searchPanel(library, result, site.urls)}</div>
   </div>`;

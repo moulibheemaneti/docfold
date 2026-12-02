@@ -7,7 +7,7 @@
  */
 
 import { naturalCompare } from "../shared/natural-compare";
-import { unique } from "./query";
+import { sameName, unique } from "./query";
 import type { IndexedDoc, SearchHit, SearchParams, SearchResult, SortKey } from "../types";
 
 /** Splits a query into lower-cased terms, keeping "quoted phrases" together. A stray `"` is ignored. */
@@ -23,6 +23,7 @@ export const tokenize = (query: string): string[] => {
 export const matchesFilters = (doc: IndexedDoc, params: SearchParams): boolean => {
   if (params.folder && doc.folder !== params.folder && !doc.folder.startsWith(`${params.folder}/`)) return false;
   if (params.statuses.length && !(doc.status && params.statuses.includes(doc.status))) return false;
+  if (params.authors.length && !doc.authors.some((author) => params.authors.some((name) => sameName(name, author)))) return false;
   if (params.tags.length) {
     const hasTag = (tag: string) => doc.tags.includes(tag);
     if (params.match === "any" ? !params.tags.some(hasTag) : !params.tags.every(hasTag)) return false;
@@ -39,6 +40,7 @@ interface SearchFields {
   path: string;
   headings: string[];
   description: string;
+  authors: string[];
 }
 
 // Loaded documents never change (a reload creates new objects), so their fields are cached per object.
@@ -53,6 +55,7 @@ const fieldsOf = (doc: IndexedDoc): SearchFields => {
       path: doc.relPath.toLowerCase(),
       headings: doc.headings.map((heading) => heading.toLowerCase()),
       description: doc.description?.toLowerCase() ?? "",
+      authors: doc.authors.map((author) => author.toLowerCase()),
     };
     fieldsCache.set(doc, fields);
   }
@@ -85,6 +88,7 @@ const scoreTerms = (doc: IndexedDoc, fields: SearchFields, terms: readonly Term[
     if (doc.tags.includes(term)) termScore += 8;
     else if (doc.tags.some((tag) => tag.includes(term))) termScore += 4;
 
+    if (fields.authors.some((author) => author.includes(term))) termScore += 4;
     if (fields.headings.some((heading) => heading.includes(term))) termScore += 4;
     if (fields.path.includes(term)) termScore += 2;
     if (doc.status === term) termScore += 2;
@@ -101,7 +105,7 @@ const scoreTerms = (doc: IndexedDoc, fields: SearchFields, terms: readonly Term[
 
 /**
  * Scores a document against every term. Returns null when any term is missing
- * (all terms must appear somewhere: title, tags, headings, path, status or body).
+ * (all terms must appear somewhere: title, tags, authors, headings, path, status or body).
  */
 export const scoreDoc = (doc: IndexedDoc, terms: readonly string[]): number | null =>
   scoreTerms(doc, fieldsOf(doc), compileTerms(terms));

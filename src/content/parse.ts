@@ -7,7 +7,7 @@ import { decodeEntities, htmlToText } from "../shared/html";
 import { warn } from "../shared/log";
 import { toSlug } from "../shared/slug";
 import { createUrls, hasScheme } from "../shared/urls";
-import { humanize, normalizeDate, normalizeTags, optionalString, splitFrontMatter } from "./front-matter";
+import { humanize, normalizeAuthors, normalizeDate, normalizeTags, optionalString, splitFrontMatter } from "./front-matter";
 import type { Doc, Heading, IndexedDoc, ResolvedLink, Urls } from "../types";
 
 const MARKDOWN_OPTIONS: Bun.markdown.Options = {
@@ -114,6 +114,7 @@ export const parseDoc = (relPath: string, source: string, urls: Urls = DEFAULT_U
     status: optionalString(data.status)?.toLowerCase(),
     date: normalizeDate(data.date),
     tags: normalizeTags(data.tags ?? data.tag),
+    authors: normalizeAuthors(data.authors ?? data.author),
     text: htmlToText(markup),
     headings: headings.map((heading) => heading.text),
     outline: headings.filter((heading) => heading.id && heading.text && OUTLINE_LEVELS.includes(heading.level)),

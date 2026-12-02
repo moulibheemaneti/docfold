@@ -15,7 +15,7 @@
 <p align="center"><a href="https://www.npmjs.com/package/@moulibheemaneti/docfold">npm</a> · <a href="https://github.com/moulibheemaneti/docfold">GitHub</a></p>
 
 - **Your folders are the navigation.** Every folder, sub-folder and `.md` file shows up in the sidebar. No sidebar config.
-- **Your front matter is the filter.** `tags`, `status` and `date` become filter chips (with counts), status badges and sort orders. Combine them with full-text search.
+- **Your front matter is the filter.** `tags`, `status`, `author` and `date` become filter chips (with counts), status badges, bylines and sort orders. Combine them with full-text search.
 - **No framework.** Pages are plain HTML with a small script on top; they work with JavaScript off. No React, Vue or Vite; the only requirement is [Bun](https://bun.sh).
 - **Static output.** `docfold build` writes a folder you can host anywhere (GitHub Pages, Netlify, S3, nginx). Search runs in the browser.
 - **Your branding.** Logo, name and one "Get Started" button in the header, and an optional landing page with a hero and feature cards (or your own `home.html`).
@@ -38,6 +38,7 @@ title: Disable Swift Package Manager
 status: accepted
 date: 2026-11-11
 tags: [ios, build]
+author: Jane Doe
 description: Optional one-line summary shown in results.
 ---
 
@@ -77,11 +78,14 @@ All fields are optional.
 | `tags` | Filter chips (match **all** or **any** selected tag). A list or a comma-separated string. |
 | `status` | Filter chips and a coloured badge. `accepted`, `approved`, `done` are green; `proposed`, `draft`, `in-progress` are amber; `rejected`, `blocked` are red; `deprecated`, `superseded` are struck through. |
 | `date` | "Newest / oldest first" sorting, shown on results and pages. |
+| `author` (or `authors`) | A "By …" line on results and pages, and filter chips (documents by **any** selected author). One name, a list (`authors: [Jane Doe, Sam Lee]`) or a comma-separated string. Names are shown as written. |
 | `description` (or `summary`) | Lead paragraph on the page, and the excerpt in results. |
 
 Relative links between files work as you'd expect: `[see](../ios/0001-spm.md#context)` opens that page, and `![diagram](./img/flow.png)` shows the image. Only linked files are served (by `dev`) and copied (by `build`); hidden paths such as `.env` or `.git/…` and `node_modules` never are, even when linked. `build` lists the links it couldn't copy.
 
 Each page lists its `##` and `###` headings under **On this page**: a column on the right on wide screens, a collapsible box above the text on narrower ones (a plain list with JavaScript off). The section you're reading is highlighted as you scroll. Pages with fewer than two such headings don't get one.
+
+Code blocks get a **Copy** button in their top-right corner (added by the page script, so there is none with JavaScript off).
 
 ## Page addresses
 
@@ -102,7 +106,7 @@ Two files that end up with the same address, such as `Setup.md` and `SETUP.md`, 
 
 ## Search and filters
 
-The documents list (the site root, or `/docs` when there's a [home page](#home-page)) searches titles, tags, headings, file paths, status and body text. Every word must match; `"quoted phrases"` match exactly. Title and tag matches rank highest.
+The documents list (the site root, or `/docs` when there's a [home page](#home-page)) searches titles, tags, authors, headings, file paths, status and body text. Every word must match; `"quoted phrases"` match exactly. Title and tag matches rank highest.
 
 Every filter lives in the URL, so searches can be bookmarked and shared:
 
@@ -112,6 +116,7 @@ Every filter lives in the URL, so searches can be bookmarked and shared:
 | `tag` (repeatable) | `?tag=ios&tag=build` |
 | `match` | `?tag=ios&tag=flutter&match=any` (default `all`) |
 | `status` (repeatable) | `?status=accepted` |
+| `author` (repeatable) | `?author=Jane Doe` (any case; documents by any of them) |
 | `folder` | `?folder=architecture/state` (includes sub-folders) |
 | `sort` | `relevance` (default), `newest`, `oldest`, `title` |
 

@@ -87,7 +87,7 @@ exports[`site without mounts: plain build output: files 1`] = `
 </html>"
 ,
   "assets/app.js": "(browser bundle: listed, not recorded)",
-  "assets/styles.css": "sha256:ed5759100a1398ce86c21b90d1456ec4bb2cf62e0f04d15e5c75d78489e60e9b",
+  "assets/styles.css": "sha256:dd028fe622ec30e2e378416cbe90cc7e7de671f0bd470fe7d1d31662372aa9fa",
   "docs/guide/intro.html": 
 "<!doctype html>
 <html lang="en" data-base="/sub/" data-mode="static" data-page="doc">
@@ -154,6 +154,7 @@ exports[`site without mounts: plain build output: files 1`] = `
       <div class="meta">
         <a class="badge" data-status="accepted" href="/sub/?status=accepted">accepted</a>
         
+        <span class="authors">By <a class="author" data-author="Jane Doe" href="/sub/?author=Jane+Doe">Jane Doe</a>, <a class="author" data-author="Sam Lee" href="/sub/?author=Sam+Lee">Sam Lee</a></span>
         <a class="tag" href="/sub/?tag=setup">setup</a>
       </div>
     </header>
@@ -233,6 +234,7 @@ exports[`site without mounts: plain build output: files 1`] = `
         
         
         
+        
       </div>
     </header>
     
@@ -297,7 +299,7 @@ exports[`site without mounts: plain build output: files 1`] = `
     <main class="main" id="main"><div class="page">
     <header class="page-header">
       <h1>Documents</h1>
-      <p>Everything in <code>content/</code>. Search the text or narrow it down by tag and status.</p>
+      <p>Everything in <code>content/</code>. Search the text or narrow it down by tag, status and author.</p>
     </header>
     <div id="search-root"><form id="search-form" class="filters" action="/sub/" method="get" role="search">
     <div class="search-row">
@@ -336,6 +338,17 @@ exports[`site without mounts: plain build output: files 1`] = `
     </label></div>
           </fieldset>
 
+    <fieldset class="facet">
+            <legend>Authors</legend>
+            <div class="chips"><label class="chip">
+      <input type="checkbox" name="author" value="Jane Doe">
+      <span>Jane Doe</span><span class="chip-count">1</span>
+    </label><label class="chip">
+      <input type="checkbox" name="author" value="Sam Lee">
+      <span>Sam Lee</span><span class="chip-count">1</span>
+    </label></div>
+          </fieldset>
+
     <div class="filter-actions">
       <button type="submit" class="button no-js-only">Apply filters</button>
       <a class="button-link" href="/sub/">Clear all</a>
@@ -350,6 +363,7 @@ exports[`site without mounts: plain build output: files 1`] = `
     <p class="result-snippet">See next and .</p>
     <div class="meta">
       
+      <span class="authors">By <a class="author" data-author="Jane Doe" href="/sub/?author=Jane+Doe">Jane Doe</a>, <a class="author" data-author="Sam Lee" href="/sub/?author=Sam+Lee">Sam Lee</a></span>
       <a class="tag" data-tag="setup" href="/sub/?tag=setup">setup</a>
     </div>
   </li><li class="result">
@@ -362,6 +376,7 @@ exports[`site without mounts: plain build output: files 1`] = `
     <div class="meta">
       
       
+      
     </div>
   </li></ol></section></div>
   </div></main>
@@ -369,7 +384,7 @@ exports[`site without mounts: plain build output: files 1`] = `
 </body>
 </html>"
 ,
-  "search-index.json": "[{"relPath":"guide/intro.md","slug":"guide/intro","url":"/sub/docs/guide/intro","fileName":"intro.md","folder":"guide","title":"Intro","status":"accepted","tags":["setup"],"text":"See next and .","headings":[]},{"relPath":"guide/next.md","slug":"guide/next","url":"/sub/docs/guide/next","fileName":"next.md","folder":"guide","title":"Next steps","tags":[],"text":"Body text.","headings":[]}]",
+  "search-index.json": "[{"relPath":"guide/intro.md","slug":"guide/intro","url":"/sub/docs/guide/intro","fileName":"intro.md","folder":"guide","title":"Intro","status":"accepted","tags":["setup"],"authors":["Jane Doe","Sam Lee"],"text":"See next and .","headings":[]},{"relPath":"guide/next.md","slug":"guide/next","url":"/sub/docs/guide/next","fileName":"next.md","folder":"guide","title":"Next steps","tags":[],"authors":[],"text":"Body text.","headings":[]}]",
 }
 `;
 
@@ -445,7 +460,7 @@ exports[`site without mounts: plain dev server answers 1`] = `
     <main class="main" id="main"><div class="page">
     <header class="page-header">
       <h1>Documents</h1>
-      <p>Everything in <code>content/</code>. Search the text or narrow it down by tag and status.</p>
+      <p>Everything in <code>content/</code>. Search the text or narrow it down by tag, status and author.</p>
     </header>
     <div id="search-root"><form id="search-form" class="filters" action="/sub/" method="get" role="search">
     <div class="search-row">
@@ -484,6 +499,17 @@ exports[`site without mounts: plain dev server answers 1`] = `
     </label></div>
           </fieldset>
 
+    <fieldset class="facet">
+            <legend>Authors</legend>
+            <div class="chips"><label class="chip">
+      <input type="checkbox" name="author" value="Jane Doe">
+      <span>Jane Doe</span><span class="chip-count">1</span>
+    </label><label class="chip">
+      <input type="checkbox" name="author" value="Sam Lee">
+      <span>Sam Lee</span><span class="chip-count">1</span>
+    </label></div>
+          </fieldset>
+
     <div class="filter-actions">
       <button type="submit" class="button no-js-only">Apply filters</button>
       <a class="button-link" href="/sub/">Clear all</a>
@@ -498,6 +524,7 @@ exports[`site without mounts: plain dev server answers 1`] = `
     <p class="result-snippet">See next and .</p>
     <div class="meta">
       
+      <span class="authors">By <a class="author" data-author="Jane Doe" href="/sub/?author=Jane+Doe">Jane Doe</a>, <a class="author" data-author="Sam Lee" href="/sub/?author=Sam+Lee">Sam Lee</a></span>
       <a class="tag" data-tag="setup" href="/sub/?tag=setup">setup</a>
     </div>
   </li><li class="result">
@@ -508,6 +535,7 @@ exports[`site without mounts: plain dev server answers 1`] = `
     <div class="result-path">guide/next.md</div>
     <p class="result-snippet">Body text.</p>
     <div class="meta">
+      
       
       
     </div>
@@ -643,7 +671,7 @@ exports[`site without mounts: plain dev server answers 1`] = `
     <main class="main" id="main"><div class="page">
     <header class="page-header">
       <h1>Documents</h1>
-      <p>Everything in <code>content/</code>. Search the text or narrow it down by tag and status.</p>
+      <p>Everything in <code>content/</code>. Search the text or narrow it down by tag, status and author.</p>
     </header>
     <div id="search-root"><form id="search-form" class="filters" action="/sub/" method="get" role="search">
     <div class="search-row">
@@ -682,6 +710,17 @@ exports[`site without mounts: plain dev server answers 1`] = `
     </label></div>
           </fieldset>
 
+    <fieldset class="facet">
+            <legend>Authors</legend>
+            <div class="chips"><label class="chip">
+      <input type="checkbox" name="author" value="Jane Doe">
+      <span>Jane Doe</span><span class="chip-count">1</span>
+    </label><label class="chip">
+      <input type="checkbox" name="author" value="Sam Lee">
+      <span>Sam Lee</span><span class="chip-count">1</span>
+    </label></div>
+          </fieldset>
+
     <div class="filter-actions">
       <button type="submit" class="button no-js-only">Apply filters</button>
       <a class="button-link" href="/sub/">Clear all</a>
@@ -696,6 +735,7 @@ exports[`site without mounts: plain dev server answers 1`] = `
     <p class="result-snippet">See next and .</p>
     <div class="meta">
       
+      <span class="authors">By <a class="author" data-author="Jane Doe" href="/sub/?tag=setup&amp;author=Jane+Doe">Jane Doe</a>, <a class="author" data-author="Sam Lee" href="/sub/?tag=setup&amp;author=Sam+Lee">Sam Lee</a></span>
       <a class="tag is-active" data-tag="setup" href="/sub/">setup</a>
     </div>
   </li></ol></section></div>
@@ -709,19 +749,19 @@ exports[`site without mounts: plain dev server answers 1`] = `
     "type": "text/html; charset=utf-8",
   },
   "/sub/api/search?folder=guide": {
-    "body": "{"params":{"q":"","tags":[],"statuses":[],"folder":"guide","match":"all","sort":"relevance"},"total":2,"count":2,"results":[{"title":"Intro","path":"guide/intro.md","url":"/sub/docs/guide/intro","folder":"guide","status":"accepted","date":null,"tags":["setup"],"description":null,"score":0,"snippet":"See next and ."},{"title":"Next steps","path":"guide/next.md","url":"/sub/docs/guide/next","folder":"guide","status":null,"date":null,"tags":[],"description":null,"score":0,"snippet":"Body text."}],"facets":{"tags":[{"name":"setup","count":1}],"statuses":[{"name":"accepted","count":1}]}}",
+    "body": "{"params":{"q":"","tags":[],"statuses":[],"authors":[],"folder":"guide","match":"all","sort":"relevance"},"total":2,"count":2,"results":[{"title":"Intro","path":"guide/intro.md","url":"/sub/docs/guide/intro","folder":"guide","status":"accepted","date":null,"tags":["setup"],"authors":["Jane Doe","Sam Lee"],"description":null,"score":0,"snippet":"See next and ."},{"title":"Next steps","path":"guide/next.md","url":"/sub/docs/guide/next","folder":"guide","status":null,"date":null,"tags":[],"authors":[],"description":null,"score":0,"snippet":"Body text."}],"facets":{"tags":[{"name":"setup","count":1}],"statuses":[{"name":"accepted","count":1}],"authors":[{"name":"Jane Doe","count":1},{"name":"Sam Lee","count":1}]}}",
     "location": null,
     "status": 200,
     "type": "application/json;charset=utf-8",
   },
   "/sub/api/search?q=a&sort=title": {
-    "body": "{"params":{"q":"a","tags":[],"statuses":[],"folder":"","match":"all","sort":"title"},"total":2,"count":1,"results":[{"title":"Intro","path":"guide/intro.md","url":"/sub/docs/guide/intro","folder":"guide","status":"accepted","date":null,"tags":["setup"],"description":null,"score":1.25,"snippet":"See next and ."}],"facets":{"tags":[{"name":"setup","count":1}],"statuses":[{"name":"accepted","count":1}]}}",
+    "body": "{"params":{"q":"a","tags":[],"statuses":[],"authors":[],"folder":"","match":"all","sort":"title"},"total":2,"count":1,"results":[{"title":"Intro","path":"guide/intro.md","url":"/sub/docs/guide/intro","folder":"guide","status":"accepted","date":null,"tags":["setup"],"authors":["Jane Doe","Sam Lee"],"description":null,"score":5.25,"snippet":"See next and ."}],"facets":{"tags":[{"name":"setup","count":1}],"statuses":[{"name":"accepted","count":1}],"authors":[{"name":"Jane Doe","count":1},{"name":"Sam Lee","count":1}]}}",
     "location": null,
     "status": 200,
     "type": "application/json;charset=utf-8",
   },
   "/sub/api/search?q=next": {
-    "body": "{"params":{"q":"next","tags":[],"statuses":[],"folder":"","match":"all","sort":"relevance"},"total":2,"count":2,"results":[{"title":"Next steps","path":"guide/next.md","url":"/sub/docs/guide/next","folder":"guide","status":null,"date":null,"tags":[],"description":null,"score":14,"snippet":"Body text."},{"title":"Intro","path":"guide/intro.md","url":"/sub/docs/guide/intro","folder":"guide","status":"accepted","date":null,"tags":["setup"],"description":null,"score":1.25,"snippet":"See next and ."}],"facets":{"tags":[{"name":"setup","count":1}],"statuses":[{"name":"accepted","count":1}]}}",
+    "body": "{"params":{"q":"next","tags":[],"statuses":[],"authors":[],"folder":"","match":"all","sort":"relevance"},"total":2,"count":2,"results":[{"title":"Next steps","path":"guide/next.md","url":"/sub/docs/guide/next","folder":"guide","status":null,"date":null,"tags":[],"authors":[],"description":null,"score":14,"snippet":"Body text."},{"title":"Intro","path":"guide/intro.md","url":"/sub/docs/guide/intro","folder":"guide","status":"accepted","date":null,"tags":["setup"],"authors":["Jane Doe","Sam Lee"],"description":null,"score":1.25,"snippet":"See next and ."}],"facets":{"tags":[{"name":"setup","count":1}],"statuses":[{"name":"accepted","count":1}],"authors":[{"name":"Jane Doe","count":1},{"name":"Sam Lee","count":1}]}}",
     "location": null,
     "status": 200,
     "type": "application/json;charset=utf-8",
@@ -949,6 +989,7 @@ exports[`site without mounts: plain dev server answers 1`] = `
       <div class="meta">
         <a class="badge" data-status="accepted" href="/sub/?status=accepted">accepted</a>
         
+        <span class="authors">By <a class="author" data-author="Jane Doe" href="/sub/?author=Jane+Doe">Jane Doe</a>, <a class="author" data-author="Sam Lee" href="/sub/?author=Sam+Lee">Sam Lee</a></span>
         <a class="tag" href="/sub/?tag=setup">setup</a>
       </div>
     </header>
@@ -1386,7 +1427,7 @@ exports[`site without mounts: plain dev server answers 1`] = `
     "type": "text/html; charset=utf-8",
   },
   "/sub/search-index.json": {
-    "body": "[{"relPath":"guide/intro.md","slug":"guide/intro","url":"/sub/docs/guide/intro","fileName":"intro.md","folder":"guide","title":"Intro","status":"accepted","tags":["setup"],"text":"See next and .","headings":[]},{"relPath":"guide/next.md","slug":"guide/next","url":"/sub/docs/guide/next","fileName":"next.md","folder":"guide","title":"Next steps","tags":[],"text":"Body text.","headings":[]}]",
+    "body": "[{"relPath":"guide/intro.md","slug":"guide/intro","url":"/sub/docs/guide/intro","fileName":"intro.md","folder":"guide","title":"Intro","status":"accepted","tags":["setup"],"authors":["Jane Doe","Sam Lee"],"text":"See next and .","headings":[]},{"relPath":"guide/next.md","slug":"guide/next","url":"/sub/docs/guide/next","fileName":"next.md","folder":"guide","title":"Next steps","tags":[],"authors":[],"text":"Body text.","headings":[]}]",
     "location": null,
     "status": 200,
     "type": "application/json;charset=utf-8",
@@ -1568,7 +1609,7 @@ exports[`site without mounts: home build output: files 1`] = `
 </html>"
 ,
   "assets/app.js": "(browser bundle: listed, not recorded)",
-  "assets/styles.css": "sha256:ed5759100a1398ce86c21b90d1456ec4bb2cf62e0f04d15e5c75d78489e60e9b",
+  "assets/styles.css": "sha256:dd028fe622ec30e2e378416cbe90cc7e7de671f0bd470fe7d1d31662372aa9fa",
   "docs.html": 
 "<!doctype html>
 <html lang="en" data-base="/sub/" data-mode="static" data-page="search" data-home>
@@ -1620,7 +1661,7 @@ exports[`site without mounts: home build output: files 1`] = `
     <main class="main" id="main"><div class="page">
     <header class="page-header">
       <h1>Documents</h1>
-      <p>Everything in <code>content/</code>. Search the text or narrow it down by tag and status.</p>
+      <p>Everything in <code>content/</code>. Search the text or narrow it down by tag, status and author.</p>
     </header>
     <div id="search-root"><form id="search-form" class="filters" action="/sub/docs" method="get" role="search">
     <div class="search-row">
@@ -1659,6 +1700,8 @@ exports[`site without mounts: home build output: files 1`] = `
     </label></div>
           </fieldset>
 
+    
+
     <div class="filter-actions">
       <button type="submit" class="button no-js-only">Apply filters</button>
       <a class="button-link" href="/sub/docs">Clear all</a>
@@ -1674,6 +1717,7 @@ exports[`site without mounts: home build output: files 1`] = `
     <div class="meta">
       <time datetime="2024-05-01">May 1, 2024</time>
       
+      
     </div>
   </li><li class="result">
     <div class="result-head">
@@ -1683,6 +1727,7 @@ exports[`site without mounts: home build output: files 1`] = `
     <div class="result-path">a.md</div>
     <p class="result-snippet">A.</p>
     <div class="meta">
+      
       
       <a class="tag" data-tag="setup" href="/sub/docs?tag=setup">setup</a>
     </div>
@@ -1694,6 +1739,7 @@ exports[`site without mounts: home build output: files 1`] = `
     <div class="result-path">b.md</div>
     
     <div class="meta">
+      
       
       
     </div>
@@ -1766,6 +1812,7 @@ exports[`site without mounts: home build output: files 1`] = `
       <h1>Alpha</h1>
       
       <div class="meta">
+        
         
         
         <a class="tag" href="/sub/docs?tag=setup">setup</a>
@@ -1846,6 +1893,7 @@ exports[`site without mounts: home build output: files 1`] = `
         
         
         
+        
       </div>
     </header>
     
@@ -1921,6 +1969,7 @@ exports[`site without mounts: home build output: files 1`] = `
       <div class="meta">
         <a class="badge" data-status="draft" href="/sub/docs?status=draft">draft</a>
         <time datetime="2024-05-01">May 1, 2024</time>
+        
         
       </div>
     </header>
@@ -1999,7 +2048,7 @@ exports[`site without mounts: home build output: files 1`] = `
 </html>"
 ,
   "logo.svg": "<svg xmlns='http://www.w3.org/2000/svg'/>",
-  "search-index.json": "[{"relPath":"a.md","slug":"a","url":"/sub/docs/a","fileName":"a.md","folder":"","title":"Alpha","tags":["setup"],"text":"A.","headings":[]},{"relPath":"b.md","slug":"b","url":"/sub/docs/b","fileName":"b.md","folder":"","title":"Beta","tags":[],"text":"","headings":[]},{"relPath":"guide/c.md","slug":"guide/c","url":"/sub/docs/guide/c","fileName":"c.md","folder":"guide","title":"Gamma","status":"draft","date":"2024-05-01","tags":[],"text":"One Text with a link. Two More.","headings":["One","Two"]}]",
+  "search-index.json": "[{"relPath":"a.md","slug":"a","url":"/sub/docs/a","fileName":"a.md","folder":"","title":"Alpha","tags":["setup"],"authors":[],"text":"A.","headings":[]},{"relPath":"b.md","slug":"b","url":"/sub/docs/b","fileName":"b.md","folder":"","title":"Beta","tags":[],"authors":[],"text":"","headings":[]},{"relPath":"guide/c.md","slug":"guide/c","url":"/sub/docs/guide/c","fileName":"c.md","folder":"guide","title":"Gamma","status":"draft","date":"2024-05-01","tags":[],"authors":[],"text":"One Text with a link. Two More.","headings":["One","Two"]}]",
 }
 `;
 
@@ -2160,19 +2209,19 @@ exports[`site without mounts: home dev server answers 1`] = `
     "type": null,
   },
   "/sub/api/search?folder=guide": {
-    "body": "{"params":{"q":"","tags":[],"statuses":[],"folder":"guide","match":"all","sort":"relevance"},"total":3,"count":1,"results":[{"title":"Gamma","path":"guide/c.md","url":"/sub/docs/guide/c","folder":"guide","status":"draft","date":"2024-05-01","tags":[],"description":null,"score":0,"snippet":"One Text with a link. Two More."}],"facets":{"tags":[{"name":"setup","count":1}],"statuses":[{"name":"draft","count":1}]}}",
+    "body": "{"params":{"q":"","tags":[],"statuses":[],"authors":[],"folder":"guide","match":"all","sort":"relevance"},"total":3,"count":1,"results":[{"title":"Gamma","path":"guide/c.md","url":"/sub/docs/guide/c","folder":"guide","status":"draft","date":"2024-05-01","tags":[],"authors":[],"description":null,"score":0,"snippet":"One Text with a link. Two More."}],"facets":{"tags":[{"name":"setup","count":1}],"statuses":[{"name":"draft","count":1}],"authors":[]}}",
     "location": null,
     "status": 200,
     "type": "application/json;charset=utf-8",
   },
   "/sub/api/search?q=a&sort=title": {
-    "body": "{"params":{"q":"a","tags":[],"statuses":[],"folder":"","match":"all","sort":"title"},"total":3,"count":3,"results":[{"title":"Alpha","path":"a.md","url":"/sub/docs/a","folder":"","status":null,"date":null,"tags":["setup"],"description":null,"score":15.25,"snippet":"A."},{"title":"Beta","path":"b.md","url":"/sub/docs/b","folder":"","status":null,"date":null,"tags":[],"description":null,"score":8,"snippet":""},{"title":"Gamma","path":"guide/c.md","url":"/sub/docs/guide/c","folder":"guide","status":"draft","date":"2024-05-01","tags":[],"description":null,"score":9.25,"snippet":"One Text with a link. Two More."}],"facets":{"tags":[{"name":"setup","count":1}],"statuses":[{"name":"draft","count":1}]}}",
+    "body": "{"params":{"q":"a","tags":[],"statuses":[],"authors":[],"folder":"","match":"all","sort":"title"},"total":3,"count":3,"results":[{"title":"Alpha","path":"a.md","url":"/sub/docs/a","folder":"","status":null,"date":null,"tags":["setup"],"authors":[],"description":null,"score":15.25,"snippet":"A."},{"title":"Beta","path":"b.md","url":"/sub/docs/b","folder":"","status":null,"date":null,"tags":[],"authors":[],"description":null,"score":8,"snippet":""},{"title":"Gamma","path":"guide/c.md","url":"/sub/docs/guide/c","folder":"guide","status":"draft","date":"2024-05-01","tags":[],"authors":[],"description":null,"score":9.25,"snippet":"One Text with a link. Two More."}],"facets":{"tags":[{"name":"setup","count":1}],"statuses":[{"name":"draft","count":1}],"authors":[]}}",
     "location": null,
     "status": 200,
     "type": "application/json;charset=utf-8",
   },
   "/sub/api/search?q=next": {
-    "body": "{"params":{"q":"next","tags":[],"statuses":[],"folder":"","match":"all","sort":"relevance"},"total":3,"count":0,"results":[],"facets":{"tags":[{"name":"setup","count":1}],"statuses":[{"name":"draft","count":1}]}}",
+    "body": "{"params":{"q":"next","tags":[],"statuses":[],"authors":[],"folder":"","match":"all","sort":"relevance"},"total":3,"count":0,"results":[],"facets":{"tags":[{"name":"setup","count":1}],"statuses":[{"name":"draft","count":1}],"authors":[]}}",
     "location": null,
     "status": 200,
     "type": "application/json;charset=utf-8",
@@ -2229,7 +2278,7 @@ exports[`site without mounts: home dev server answers 1`] = `
     <main class="main" id="main"><div class="page">
     <header class="page-header">
       <h1>Documents</h1>
-      <p>Everything in <code>content/</code>. Search the text or narrow it down by tag and status.</p>
+      <p>Everything in <code>content/</code>. Search the text or narrow it down by tag, status and author.</p>
     </header>
     <div id="search-root"><form id="search-form" class="filters" action="/sub/docs" method="get" role="search">
     <div class="search-row">
@@ -2268,6 +2317,8 @@ exports[`site without mounts: home dev server answers 1`] = `
     </label></div>
           </fieldset>
 
+    
+
     <div class="filter-actions">
       <button type="submit" class="button no-js-only">Apply filters</button>
       <a class="button-link" href="/sub/docs">Clear all</a>
@@ -2283,6 +2334,7 @@ exports[`site without mounts: home dev server answers 1`] = `
     <div class="meta">
       <time datetime="2024-05-01">May 1, 2024</time>
       
+      
     </div>
   </li><li class="result">
     <div class="result-head">
@@ -2292,6 +2344,7 @@ exports[`site without mounts: home dev server answers 1`] = `
     <div class="result-path">a.md</div>
     <p class="result-snippet">A.</p>
     <div class="meta">
+      
       
       <a class="tag" data-tag="setup" href="/sub/docs?tag=setup">setup</a>
     </div>
@@ -2303,6 +2356,7 @@ exports[`site without mounts: home dev server answers 1`] = `
     <div class="result-path">b.md</div>
     
     <div class="meta">
+      
       
       
     </div>
@@ -2456,6 +2510,7 @@ exports[`site without mounts: home dev server answers 1`] = `
       <div class="meta">
         
         
+        
         <a class="tag" href="/sub/docs?tag=setup">setup</a>
       </div>
     </header>
@@ -2538,6 +2593,7 @@ exports[`site without mounts: home dev server answers 1`] = `
       <div class="meta">
         <a class="badge" data-status="draft" href="/sub/docs?status=draft">draft</a>
         <time datetime="2024-05-01">May 1, 2024</time>
+        
         
       </div>
     </header>
@@ -3044,7 +3100,7 @@ exports[`site without mounts: home dev server answers 1`] = `
     "type": "text/html; charset=utf-8",
   },
   "/sub/search-index.json": {
-    "body": "[{"relPath":"a.md","slug":"a","url":"/sub/docs/a","fileName":"a.md","folder":"","title":"Alpha","tags":["setup"],"text":"A.","headings":[]},{"relPath":"b.md","slug":"b","url":"/sub/docs/b","fileName":"b.md","folder":"","title":"Beta","tags":[],"text":"","headings":[]},{"relPath":"guide/c.md","slug":"guide/c","url":"/sub/docs/guide/c","fileName":"c.md","folder":"guide","title":"Gamma","status":"draft","date":"2024-05-01","tags":[],"text":"One Text with a link. Two More.","headings":["One","Two"]}]",
+    "body": "[{"relPath":"a.md","slug":"a","url":"/sub/docs/a","fileName":"a.md","folder":"","title":"Alpha","tags":["setup"],"authors":[],"text":"A.","headings":[]},{"relPath":"b.md","slug":"b","url":"/sub/docs/b","fileName":"b.md","folder":"","title":"Beta","tags":[],"authors":[],"text":"","headings":[]},{"relPath":"guide/c.md","slug":"guide/c","url":"/sub/docs/guide/c","fileName":"c.md","folder":"guide","title":"Gamma","status":"draft","date":"2024-05-01","tags":[],"authors":[],"text":"One Text with a link. Two More.","headings":["One","Two"]}]",
     "location": null,
     "status": 200,
     "type": "application/json;charset=utf-8",

@@ -191,13 +191,14 @@ export const createDevServer = async (config: ResolvedConfig, options: DevServer
           status: doc.status ?? null,
           date: doc.date ?? null,
           tags: doc.tags,
+          authors: doc.authors,
           description: doc.description ?? null,
           score,
           snippet,
           // Only entries from a mounted folder have one: { path, label, kind }.
           ...(doc.source ? { source: doc.source } : {}),
         })),
-        facets: { tags: library.tags, statuses: library.statuses },
+        facets: { tags: library.tags, statuses: library.statuses, authors: library.authors },
       });
     },
 

@@ -53,5 +53,18 @@ export const statusBadge = (status: string | undefined, href?: string): SafeHtml
 export const sourceBadge = (source: DocSource): SafeHtml =>
   html`<span class="badge" data-source="${source.path}">${source.label} · ${source.kind}</span>`;
 
+/** "By Jane Doe, Sam Lee", each name linking to `href(name)`. `active` marks names being filtered on. */
+export const authorList = (
+  authors: readonly string[],
+  href: (author: string) => string,
+  active: (author: string) => boolean = () => false,
+): SafeHtml | "" => {
+  if (!authors.length) return "";
+  return html`<span class="authors">By ${authors.map(
+    (author, i) =>
+      html`${i ? ", " : ""}<a class="author${active(author) ? " is-active" : ""}" data-author="${author}" href="${href(author)}">${author}</a>`,
+  )}</span>`;
+};
+
 export const dateLabel = (date: string | undefined): SafeHtml | "" =>
   date ? html`<time datetime="${date}">${formatDate(date)}</time>` : "";
