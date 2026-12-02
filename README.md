@@ -16,7 +16,7 @@
 
 - **Your folders are the navigation.** Every folder, sub-folder and `.md` file shows up in the sidebar. No sidebar config.
 - **Your front matter is the filter.** `tags`, `status`, `author` and `date` become filter chips (with counts), status badges, bylines and sort orders. Combine them with full-text search.
-- **No framework.** Pages are plain HTML with a small script on top; they work with JavaScript off. No React, Vue or Vite; the only requirement is [Bun](https://bun.sh).
+- **No framework.** Pages are plain HTML with a small script on top; they work with JavaScript off. No React, Vue or Vite; the only requirement is [Bun](https://bun.sh), and the only dependency is [Shiki](https://shiki.style) for syntax highlighting.
 - **Static output.** `docfold build` writes a folder you can host anywhere (GitHub Pages, Netlify, S3, nginx). Search runs in the browser.
 - **Your branding.** Logo, name and one "Get Started" button in the header, and an optional landing page with a hero and feature cards (or your own `home.html`).
 - **Generated docs alongside.** Serve a folder of HTML made by another tool, such as `dart doc`, at an address you choose, and find its classes and methods from the same search box as your pages. See [Mounted folders](#mounted-folders).
@@ -85,7 +85,7 @@ Relative links between files work as you'd expect: `[see](../ios/0001-spm.md#con
 
 Each page lists its `##` and `###` headings under **On this page**: a column on the right on wide screens, a collapsible box above the text on narrower ones (a plain list with JavaScript off). The section you're reading is highlighted as you scroll. Pages with fewer than two such headings don't get one.
 
-Code blocks get a **Copy** button in their top-right corner (added by the page script, so there is none with JavaScript off).
+Fenced code blocks with a language (` ```ts `, ` ```dart `, ` ```bash `…) are syntax-highlighted when the site is built, with [Shiki](https://shiki.style) and GitHub's light and dark colours, so they need no JavaScript and follow the reader's colour scheme. Any [language Shiki bundles](https://shiki.style/languages) works; a block without a language, or in an unknown one, stays plain. Code blocks also get a **Copy** button in their top-right corner (added by the page script, so there is none with JavaScript off).
 
 ## Page addresses
 
@@ -415,7 +415,6 @@ console.log(result.hits.map((hit) => hit.doc.title));
 
 - Requires Bun 1.4 or newer.
 - Plain markdown (GitHub-flavoured: tables, task lists, strikethrough, autolinks). No components in markdown (MDX), no versioning or translations.
-- No syntax highlighting in code blocks yet.
 - Search matches exact substrings, so a typo finds nothing. The whole index loads in the browser, which suits up to a few thousand documents. Entries from [mounted folders](#mounted-folders) count too, and the documents list shows them when nothing is searched.
 - Every page carries the whole sidebar (so it works without JavaScript), which makes the build grow with the square of the document count: about 90 MB for 500 documents and 270 MB for 1,000. Pages compress well when served gzipped.
 

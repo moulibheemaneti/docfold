@@ -6,6 +6,7 @@ import {
   findSlugCollisions,
   loadLibrary,
   normalizeDate,
+  highlightCode,
   normalizeAuthors,
   normalizeTags,
   parseDoc,
@@ -13,6 +14,7 @@ import {
   splitFrontMatter,
   toIndexedDoc,
 } from "../src/content";
+import { htmlToText } from "../src/shared/html";
 import { toSlug } from "../src/shared/slug";
 import { createUrls } from "../src/shared/urls";
 
@@ -328,5 +330,50 @@ describe("loadLibrary", () => {
     const library = await loadLibrary(join(tmpdir(), "definitely-missing-docs-folder"));
     expect(library.docs).toEqual([]);
     expect(library.tree.children).toEqual([]);
+  });
+});
+
+describe("highlightCode", () => {
+  const render = (markdown: string) => Bun.markdown.html(markdown);
+
+  test("colours a block in a known language with a light and a dark colour per token", async () => {
+    const plain = render('```ts\nconst a = 1 < 2 && "x"; // hi\n```\n');
+    const coloured = await highlightCode(plain);
+    expect(coloured).toStartWith('<pre><code class="language-ts"><span style="--hl:#');
+    expect(coloured).toMatch(/<span style="--hl:#[0-9A-F]{6};--hl-dark:#[0-9A-F]{6}">const<\/span>/i);
+    // Code stays escaped, and the text is exactly what it was.
+    expect(coloured).toContain("&lt;");
+    expect(coloured).toContain("&amp;&amp;");
+    expect(htmlToText(coloured)).toBe(htmlToText(plain));
+    expect(coloured).toEndWith("\n</code></pre>\n");
+  });
+
+  test("accepts aliases and any letter case, and keeps blank lines", async () => {
+    const coloured = await highlightCode(render("```YML\na: 1\n\nb: 2\n```\n"));
+    expect(coloured).toContain('class="language-YML"><span');
+    expect(coloured).toContain("\n\n<span");
+  });
+
+  test("leaves blocks without a language, in an unknown one, and everything else alone", async () => {
+    for (const markdown of ["```\nplain\n```\n", "```nope\nq\n```\n", "Text with `inline` code.\n", "    indented\n"]) {
+      const plain = render(markdown);
+      expect(await highlightCode(plain)).toBe(plain);
+    }
+    // One unknown block doesn't stop the others.
+    const mixed = await highlightCode(render("```nope\nq\n```\n\n```json\n[1, true]\n```\n"));
+    expect(mixed).toContain('<pre><code class="language-nope">q\n</code></pre>');
+    expect(mixed).toContain('class="language-json">[<span');
+  });
+
+  test("loadLibrary highlights documents without changing their search text", async () => {
+    const root = await mkdtemp(join(tmpdir(), "docfold-highlight-"));
+    try {
+      await Bun.write(join(root, "a.md"), "# A\n\n```ts\nconst a = 1;\n```\n");
+      const [doc] = (await loadLibrary(root)).docs;
+      expect(doc?.html).toContain('<span style="--hl:');
+      expect(doc?.text).toBe("const a = 1;");
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
   });
 });

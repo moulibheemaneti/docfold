@@ -87,7 +87,7 @@ exports[`site without mounts: plain build output: files 1`] = `
 </html>"
 ,
   "assets/app.js": "(browser bundle: listed, not recorded)",
-  "assets/styles.css": "sha256:dd028fe622ec30e2e378416cbe90cc7e7de671f0bd470fe7d1d31662372aa9fa",
+  "assets/styles.css": "sha256:319ffa93a489287e6b9ce3fa2fbb4d45642becbfbeb2a35ba175d06891a13e35",
   "docs/guide/intro.html": 
 "<!doctype html>
 <html lang="en" data-base="/sub/" data-mode="static" data-page="doc">
@@ -1609,7 +1609,7 @@ exports[`site without mounts: home build output: files 1`] = `
 </html>"
 ,
   "assets/app.js": "(browser bundle: listed, not recorded)",
-  "assets/styles.css": "sha256:dd028fe622ec30e2e378416cbe90cc7e7de671f0bd470fe7d1d31662372aa9fa",
+  "assets/styles.css": "sha256:319ffa93a489287e6b9ce3fa2fbb4d45642becbfbeb2a35ba175d06891a13e35",
   "docs.html": 
 "<!doctype html>
 <html lang="en" data-base="/sub/" data-mode="static" data-page="search" data-home>
