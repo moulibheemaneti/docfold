@@ -83,6 +83,8 @@ Relative links between files work as you'd expect: `[see](../ios/0001-spm.md#con
 
 Each page lists its `##` and `###` headings under **On this page**: a column on the right on wide screens, a collapsible box above the text on narrower ones (a plain list with JavaScript off). The section you're reading is highlighted as you scroll. Pages with fewer than two such headings don't get one.
 
+Code blocks get a **Copy** button in their top-right corner (added by the page script, so there is none with JavaScript off).
+
 ## Page addresses
 
 Each markdown file becomes a page at `/docs/<slug>`. The slug is the file's path inside the docs folder without `.md`, lower-cased, with spaces and underscores turned into a hyphen. Folder names follow the same rule.

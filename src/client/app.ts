@@ -1,7 +1,7 @@
 // Browser script, bundled by `bundleClient()`. Pages work without it (plain
 // links and GET forms); it adds live search, the sidebar filter, remembered
-// folders, the mobile menu, the page outline's toggle and current section, the "/"
-// shortcut and (in dev, with `watch` on) live reload.
+// folders, the mobile menu, the page outline's toggle and current section, the copy
+// button on code blocks, the "/" shortcut and (in dev, with `watch` on) live reload.
 
 import { resultsFragment, searchPanel } from "../pages/list";
 import { countFacets, parseSearchParams, SEARCH_KEYS, searchDocs } from "../search";
@@ -215,6 +215,69 @@ if (outline && prose) {
   addEventListener("resize", () => {
     measure();
     schedule();
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Copy button on code blocks
+// ---------------------------------------------------------------------------
+
+const COPIED_MS = 1600;
+
+/** The clipboard API needs a secure context (https or localhost); elsewhere, copy a selection. */
+const copyText = async (text: string): Promise<boolean> => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.append(area);
+    area.select();
+    try {
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      area.remove();
+    }
+  }
+};
+
+for (const pre of document.querySelectorAll<HTMLPreElement>(".prose pre")) {
+  // The button sits in a wrapper, not in the <pre>: there it would scroll away with long lines.
+  const block = document.createElement("div");
+  block.className = "code-block";
+  pre.replaceWith(block);
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "code-copy";
+  button.textContent = "Copy";
+  button.setAttribute("aria-label", "Copy code");
+
+  // Polite live region: screen readers hear the outcome without the button's name changing.
+  const status = document.createElement("span");
+  status.className = "sr-only";
+  status.setAttribute("role", "status");
+
+  block.append(pre, button, status);
+
+  let reset: ReturnType<typeof setTimeout> | undefined;
+  button.addEventListener("click", async () => {
+    // A fenced block's source ends with a newline that isn't part of what you'd paste.
+    const copied = await copyText((pre.textContent ?? "").replace(/\n$/, ""));
+    button.textContent = copied ? "Copied" : "Failed";
+    button.classList.toggle("copied", copied);
+    status.textContent = copied ? "Copied to clipboard" : "Could not copy";
+    clearTimeout(reset);
+    reset = setTimeout(() => {
+      button.textContent = "Copy";
+      button.classList.remove("copied");
+      status.textContent = "";
+    }, COPIED_MS);
   });
 }
 
